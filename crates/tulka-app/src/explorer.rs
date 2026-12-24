@@ -191,10 +191,6 @@ enum Next {
     Gone,
 }
 
-fn now_ms() -> i64 {
-    chrono::Utc::now().timestamp_millis()
-}
-
 impl Explorer {
     /// An Explorer over an empty in-memory cache that drops its events.
     pub(crate) fn empty() -> Arc<Self> {
@@ -536,7 +532,7 @@ impl Explorer {
         let objects = self
             .with_cache(move |cache| {
                 // A failed cache write still updates the search index.
-                let _ = cache.replace_database(&id, &db, &snap, now_ms());
+                let _ = cache.replace_database(&id, &db, &snap, crate::clock::now_ms());
                 snap.objects
             })
             .await;

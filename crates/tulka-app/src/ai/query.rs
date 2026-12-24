@@ -4,7 +4,6 @@
 use std::future::Future;
 use std::time::{Duration, Instant};
 
-use chrono::Utc;
 use tokio::sync::mpsc;
 use tokio::time::sleep;
 use tulka_core::{Column, DatabaseScope, DriverError, ExecEvent, MessageKind, Value};
@@ -311,7 +310,7 @@ impl AiState {
     /// Records a run. A log that cannot be written never stops the query.
     async fn log_run(&self, v: &Visible, database: &str, sql: &str, result: Logged) {
         let run = NewRun {
-            at_ms: Utc::now().timestamp_millis(),
+            at_ms: crate::clock::now_ms(),
             connection_id: v.conn.id.clone(),
             connection_name: v.conn.name.clone(),
             color: v.conn.color.clone(),

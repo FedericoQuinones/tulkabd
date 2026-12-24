@@ -5,7 +5,6 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Arc;
 use std::time::Duration;
 
-use chrono::{SecondsFormat, Utc};
 use tokio::sync::mpsc::{self, Receiver};
 use tokio::sync::{Notify, RwLock};
 use tokio::time::Instant;
@@ -319,7 +318,7 @@ where
     runlog::record(state, snap, &sql, logged, tally.rows(), Some(elapsed_ms)).await;
     Ok(RunSummary {
         elapsed_ms,
-        finished_at: Utc::now().to_rfc3339_opts(SecondsFormat::Millis, true),
+        finished_at: crate::clock::now_rfc3339(),
         outcome,
         findings: Vec::new(),
         database,

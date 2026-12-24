@@ -5,7 +5,6 @@
 
 use std::sync::atomic::Ordering;
 
-use chrono::Utc;
 use tulka_store::{NewRun, RunLogEntry, RunLogOutcome, RunSource};
 
 use crate::connections::blocking;
@@ -54,7 +53,7 @@ pub(crate) async fn record(
 ) {
     let Some(s) = snapshot else { return };
     let run = NewRun {
-        at_ms: Utc::now().timestamp_millis(),
+        at_ms: crate::clock::now_ms(),
         connection_id: s.connection_id,
         connection_name: s.connection_name,
         color: s.color,
@@ -114,7 +113,7 @@ pub async fn prune_run_log(state: &AppState) {
             .await
             .run_log_days,
     );
-    let now = Utc::now().timestamp_millis();
+    let now = crate::clock::now_ms();
     let store = state.runlog.clone();
     let _ = blocking(move || store.prune(now - keep_days * DAY_MS)).await;
 }

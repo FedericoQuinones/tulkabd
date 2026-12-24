@@ -1,7 +1,6 @@
 //! Guard: keeps dangerous statements from reaching the server, according to
 //! the level of the connection a script runs on.
 
-use chrono::{SecondsFormat, Utc};
 use tulka_core::{ConnectionConfig, GuardLevel};
 
 use crate::connections::mutate;
@@ -124,7 +123,7 @@ pub(crate) async fn check(
     };
     Ok(Verdict::Hold(RunSummary {
         elapsed_ms: 0,
-        finished_at: Utc::now().to_rfc3339_opts(SecondsFormat::Millis, true),
+        finished_at: crate::clock::now_rfc3339(),
         outcome,
         findings,
         database: None,
