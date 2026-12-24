@@ -13,6 +13,7 @@
 //! Background events go to [`AppEvents`].
 
 pub mod ai;
+mod clock;
 pub mod connections;
 pub mod explorer;
 pub mod files;

@@ -656,7 +656,7 @@ async fn run_query_counts_rows_and_fills_buffers() {
         "{}",
         summary.finished_at
     );
-    chrono::DateTime::parse_from_rfc3339(&summary.finished_at).unwrap();
+    summary.finished_at.parse::<jiff::Timestamp>().unwrap();
 
     assert_eq!(
         events[0],
@@ -2267,7 +2267,7 @@ async fn pruning_uses_the_run_log_days_preference() {
     .unwrap()
     .with_runlog(store.clone());
     let day = 24 * 60 * 60 * 1000;
-    let now = chrono::Utc::now().timestamp_millis();
+    let now = jiff::Timestamp::now().as_millisecond();
     for (age_days, sql) in [(40, "old"), (10, "recent"), (0, "today")] {
         store
             .insert(&tulka_app::tulka_store::NewRun {
@@ -2308,7 +2308,7 @@ async fn running_a_query_does_not_prune_the_run_log() {
     .with_runlog(store.clone());
     store
         .insert(&tulka_app::tulka_store::NewRun {
-            at_ms: chrono::Utc::now().timestamp_millis() - 40 * 24 * 60 * 60 * 1000,
+            at_ms: jiff::Timestamp::now().as_millisecond() - 40 * 24 * 60 * 60 * 1000,
             connection_id: "c".into(),
             connection_name: "C".into(),
             color: "#000000".into(),
